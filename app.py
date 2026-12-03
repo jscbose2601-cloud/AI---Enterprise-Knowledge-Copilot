@@ -2,9 +2,25 @@ import streamlit as st
 st.set_page_config(
   page_title="AI Knowledge Copilot",
   page_icon="🤖"
+  layout = "wide"
 )
 st.title("🤖AI Enterprise Knowledge copilot")
 st.write("Welcome! Our AI project is starting.")
 question = st.text_input("Ask Your Question?")
+uploaded_files = st.file_uploader(
+  "Upload your pdf documents",
+  type=["pdf"],
+  accept_multiple_files=True
+)
+if uploaded_files:
+  for uploaded_file in uploaded_files:
+    reader = PdfReader(uploaded_file)
+    full_text = ""
+    for page in reader.pages:
+      full_text +=page.extract_text()
+or ""
+    st.success("pdf read successfully")
+    with st.expander("view extracted text"):
+      st.text(full_text)
 if question:
   st.write("Your question:",question)
