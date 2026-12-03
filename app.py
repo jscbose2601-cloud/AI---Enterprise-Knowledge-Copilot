@@ -17,8 +17,7 @@ if uploaded_files:
     reader = PdfReader(uploaded_file)
     full_text = ""
     for page in reader.pages:
-      full_text +=page.extract_text()
-or ""
+      full_text +=page.extract_text() or ""
     st.success("pdf read successfully")
     with st.expander("view extracted text"):
       st.text(full_text)
