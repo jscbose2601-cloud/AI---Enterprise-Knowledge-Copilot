@@ -31,6 +31,14 @@ uploaded_files = st.file_uploader(
   accept_multiple_files=True
 )
 if uploaded_files:
+  chunks = extract_chunks(uploaded_files)
+  st.success("Document Chunking Successfull!")
+  st.write("total chunks:",len(chunks))
+  st.subheader("First chunk preview")
+  if chunks:
+    st.write(chunks[0])
+  else:
+    st.warning("no text found in uploaded document")
   for uploaded_file in uploaded_files:
     reader = PdfReader(uploaded_file)
     full_text = ""
