@@ -33,7 +33,9 @@ uploaded_files = st.file_uploader(
 if uploaded_files:
   chunks = extract_chunks(uploaded_files)
   st.success("Document Chunking Successfull!")
-  st.write("total chunks:",len(chunks))
+  st.write("chunks type:",type(chunks))
+  st.write("chunks value:",chunks)
+  st.write("Total chunks:",len(chunks))
   st.subheader("First chunk preview")
   if chunks:
     st.write(chunks[0])
