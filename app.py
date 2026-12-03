@@ -16,7 +16,7 @@ def extract_chunks(files,chunk_size=800,overlap=150):
         chunk = text[i:i + chunk_size]
         if chunk.strip():
           chunks.append(chunk)
- return chunks
+  return chunks
 st.set_page_config(
   page_title="AI Knowledge Copilot",
   page_icon="🤖",
