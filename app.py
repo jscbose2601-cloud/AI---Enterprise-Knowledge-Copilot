@@ -1,5 +1,22 @@
 import streamlit as st
 from pypdf import PdfReader
+def extract_chunks(files,chunk_size=800,overlap=150):
+  chunks = []
+  for file in files:
+    text = ""
+    if file.name.endswith(".pdf"):
+      pdf = PdfReader(file)
+      for page in pdf.pages:
+        text += page.extract_text() or ""
+    elif file.name.endswith(".txt"):
+      text = file.read().decode("utf-8")
+      text = text.replace("\n", " ")
+      step = chunk_size - overlap
+      for i in range (0,len(text),step):
+        chunk = text[i:i + chunk_size]
+        if chunk.strip():
+          chunks.append(chunk)
+        return chunks
 st.set_page_config(
   page_title="AI Knowledge Copilot",
   page_icon="🤖",
